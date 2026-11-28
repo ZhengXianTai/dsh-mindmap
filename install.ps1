@@ -113,7 +113,9 @@ Write-Host "Installed package to $target"
 
 if ($bundleMounted) {
   Write-Host 'No second mount row was written; the bundle patch inserts it.'
-  Write-Host 'The profile dependency and its lockfile still name the published version.'
+  Write-Host 'The profile dependency and its lockfile are unchanged by this copy.'
+  Write-Host 'WARNING: if the dependency still names a published version, a later pnpm/plugin install will restore it and overwrite this checkout.' -ForegroundColor Yellow
+  Write-Host 'Pin the profile dependency to this checkout (file:/link:) or to the published 0.11.1 to keep the local build.' -ForegroundColor Yellow
   exit 0
 }
 

@@ -43,14 +43,27 @@ DSH 的插件市场（`dshmarket`）本身**不接收投稿**。它每次打开�
 | GitHub 仓库已有第一个 commit | ✅ `f4a39e4` 起 |
 | GitHub 仓库加 `dsh-plugin` topic | ✅ 已通过 API 设置 |
 | GitHub 仓库创建满 1 天 | ✅（2026-11-23 创建） |
-| npm 登录 | ✅ `npm whoami` = `zhengxiantai` |
-| npm 发布 | ✅ `0.8.0` 已发布；`0.9.0` 待发布（修复市场安装后 Client 不加载） |
+| npm 登录 | ⚠️ 需要重新登录（2026-11-28 `npm whoami` 返回 ENEEDAUTH） |
+| npm 发布 | ✅ `0.9.0` 已发布（2026-11-27）；`0.10.0`/`0.11.0`/`0.11.1` 待发布（0.11.1 为当前源码；0.11.0 已打包：`test-output/zhengxiantai-dsh-mindmap-0.11.0.tgz`） |
 | 市场目录 PR | ✅ [#18800](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/18800)（仅 1 个文件） |
 
-### 0.9.0 必须发布的理由
-
+### 0.9.0 修复回顾（已发布）
 0.8.0 在别的电脑上「装了但没反应」：npm 包名是 scoped 的 `@zhengxiantai/dsh-mindmap`，而 `lib/client.js` 把工厂 id 写成了未 scoped 的 `dsh-mindmap`。DSH 的 client-modules 按**包名**索引启动图，id 不一致就抛
 `client-modules: no registered factory for "@zhengxiantai/dsh-mindmap"`，Host 半侧加载、Client 半侧不出现。本机用 `install.ps1` 把包名改成 `dsh-mindmap`，恰好掩盖了这个 bug。
+
+### 0.11.1 发布前：本地覆盖会被 pnpm 拉回旧版
+`install.ps1 -Force` 只复制 `lib/` 等文件，不会改 profile 的依赖声明。只要之后通过插件管理器安装/更新任何插件，pnpm 会按 profile 里的 `"@zhengxiantai/dsh-mindmap": "^0.11.0"` 从 npm 重新拉 0.11.0，覆盖本地 0.11.1；表现就是“插件没被禁用，但 0.11.1 的地图修复又消失”。修复顺序：
+
+1. 发布 0.11.1；
+2. 把 profile 依赖改为 `^0.11.1`（或安装 0.11.1 tarball / `file:` 本地包）；
+3. 再执行一次 pnpm/插件安装，让 lockfile 记录新版本；
+4. 重启 DSH。
+
+在 npm 尚未发布前，本机可临时把桌面 profile 的依赖改成 `file:D:/Projects/DSH-TREE/dsh-mindmap`，避免下一次 pnpm install 回退。发布 0.11.1 后，把本机 profile 切回 registry：
+
+```powershell
+pnpm add "@zhengxiantai/dsh-mindmap@^0.11.1" --dir C:\Users\tai01\.dsh\profiles\desktop
+```
 
 修复后 npm 包名、`node_modules` 目录名、挂载行名与工厂 id 四者统一为 `@zhengxiantai/dsh-mindmap`。发布前先跑：
 
