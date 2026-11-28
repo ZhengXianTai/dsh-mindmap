@@ -267,7 +267,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 > **为什么本地也必须用 scoped 名**：DSH 的 client-modules 用**包名**给浏览器模块图建索引，`lib/client.js` 的工厂 id 必须等于包名。旧的 `node_modules/dsh-mindmap` 挂载会让 Host 半侧正常加载、Client 半侧在页面上报
 > `client-modules: no registered factory for "@zhengxiantai/dsh-mindmap"`，整页停在「Failed to load plugins」。0.9.0 起本地挂载与 npm 安装统一用 scoped 名。
 
-> **`-Force` 的边界**：它只复制 `lib/` 等文件，不改 profile 的依赖声明。如果 profile 依赖写着已发布的版本范围（本机当前是 `^0.11.0`），之后安装/更新任何插件时 pnpm 会按这个范围从 npm 拉回 0.11.0，覆盖本地的 0.11.1，地图就会退回“只有一个节点”。要么把依赖固定为 `file:D:/Projects/DSH-TREE/dsh-mindmap`，要么等 0.11.1 发布后改成 `^0.11.1` 再执行一次 pnpm/插件安装。`install.ps1` 现在会打印这条警告。
+> **`-Force` 的边界**：它只复制 `lib/` 等文件，不改 profile 的依赖声明。本机 profile 的 `^0.11.0` 现在会解析到已发布的 `0.11.1`，后续 pnpm/插件安装会得到相同代码，只有本地尚未发布的改动会被覆盖。若要让本机持续跟随 registry，把依赖改为 `^0.11.1` 再执行一次 pnpm/插件安装；`install.ps1` 仍会打印这条警告。
 
 启用 HMR 的 profile 会自动重组插件树，无需重启；否则重启 DSH。卸载：
 
