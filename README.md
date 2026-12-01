@@ -370,7 +370,9 @@ dsh plugin --profile desktop add D:\Projects\DSH-TREE\dsh-mindmap
 
 - 摘要只保存在本机的 `DSH_HOME/storages/mindmap/summaries.json`；不写会话日志，不进入模型上下文。
 - 发往模型的只有被总结分支的**文本片段**，且走 DSH 已配置的 provider/model；插件不直连任何第三方服务。
-- 本地接口只接受回环 Host（或 `trustedHosts`）与同源浏览器请求；非本机 Host 返回 403。
+- 本地接口先过 Host/Origin fence：只接受回环 Host（或 `trustedHosts`）与同 authority 的浏览器请求，非本机 Host、跨站 `Origin` 或 `Sec-Fetch-Site: cross-site` 返回 403。
+- `/health` 在该 fence 内负责发放随机访问 token（只在响应体里，不写 URL），其余接口要求 `x-mindmap-token` 或 DSH `connection.admit()` 认可的有效浏览器/API Peer。token 每次进程启动重新生成；跨站页面读不到同源 JSON，因此无法取得 token 调用接口。
+- 真实 DSH 页面使用 DSH 的 `HttpOnly` 会话 cookie 通过 `connection.admit()`；桌面 IPC 场景同时发送进程 token。两者都不写入会话日志。
 - 首次打开地图不会给所有历史会话发模型请求：只对“空闲、至少 1 轮、12 秒未更新、30 天内、缓存落后”的节点最多 3 个一批地生成。
 
 ---

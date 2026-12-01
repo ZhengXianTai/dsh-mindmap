@@ -44,7 +44,7 @@ DSH 的插件市场（`dshmarket`）本身**不接收投稿**。它每次打开�
 | GitHub 仓库加 `dsh-plugin` topic | ✅ 已通过 API 设置 |
 | GitHub 仓库创建满 1 天 | ✅（2026-11-23 创建） |
 | npm 登录 | ✅ `zhengxiantai`（2026-12-01 通过网页登录） |
-| npm 发布 | ✅ `0.9.0`（2026-11-27）、`0.11.0`（2026-11-28）、`0.11.1`（2026-11-28）、`0.11.2`（2026-12-01，latest）已发布 |
+| npm 发布 | ✅ `0.9.0`（2026-11-27）、`0.11.0`、`0.11.1`（2026-11-28）、`0.11.2`、`0.11.3`（2026-12-01，latest）已发布 |
 | 市场目录 PR | ✅ [#18800](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/18800)（仅 1 个文件） |
 
 ### 0.9.0 修复回顾（已发布）
@@ -88,6 +88,24 @@ node ..\test\client.test.mjs   # 断言工厂 id === package.json name
 pnpm add "@zhengxiantai/dsh-mindmap@^0.11.2" --dir C:\Users\tai01\.dsh\profiles\desktop
 ```
 
+### 0.11.3 已发布（2026-12-01，安全修复）
+
+- `/mindmap/api/*` 不再只依赖 Host/Origin 字符串检查：`/health` 在 fence 内返回进程级随机 token，其余接口要求 `x-mindmap-token` 或 `ctx.connection.admit()` 认可的有效浏览器/API Peer；
+- `Origin` 比较改为完整 authority（host:port），并拒绝 `Sec-Fetch-Site: cross-site`，包括 opaque `Origin: null` 的跨站请求；
+- token 只出现在同源 health JSON 中（`cache-control: no-store`、`x-content-type-options: nosniff`，不写 URL），跨站页面无法读取；
+- Client 启动时先取 token，401/403 时刷新 token 重试一次；
+- 版本号、`health.version` 和 npm 包同步到 `0.11.3`。
+
+发布记录：
+
+- 发布方式：`npm stage publish --access public` + `npm stage approve <stage-id>`（Windows Terminal 内输入 OTP）；
+- stage id：`be7bf750-09cc-498a-8a9b-4826b269835f`；
+- `dist.shasum`：`9e76533e4eccc4ad9301658eb39c94f71c07aebc`；
+- `npm view @zhengxiantai/dsh-mindmap version dist-tags` 已确认 `0.11.3` / `latest`。
+
+```powershell
+pnpm add "@zhengxiantai/dsh-mindmap@^0.11.3" --dir C:\Users\tai01\.dsh\profiles\desktop
+```
 
 `peerDependencies` 使用显式预发布分支，例如：
 
