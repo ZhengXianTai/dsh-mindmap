@@ -43,8 +43,8 @@ DSH 的插件市场（`dshmarket`）本身**不接收投稿**。它每次打开�
 | GitHub 仓库已有第一个 commit | ✅ `f4a39e4` 起 |
 | GitHub 仓库加 `dsh-plugin` topic | ✅ 已通过 API 设置 |
 | GitHub 仓库创建满 1 天 | ✅（2026-11-23 创建） |
-| npm 登录 | ⚠️ 需要重新登录（2026-11-28 `npm whoami` 返回 ENEEDAUTH） |
-| npm 发布 | ✅ `0.9.0`（2026-11-27）、`0.11.0`（2026-11-28）、`0.11.1`（2026-11-28，latest）已发布 |
+| npm 登录 | ✅ `zhengxiantai`（2026-12-01 通过网页登录） |
+| npm 发布 | ✅ `0.9.0`（2026-11-27）、`0.11.0`（2026-11-28）、`0.11.1`（2026-11-28）、`0.11.2`（2026-12-01，latest）已发布 |
 | 市场目录 PR | ✅ [#18800](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/18800)（仅 1 个文件） |
 
 ### 0.9.0 修复回顾（已发布）
@@ -63,6 +63,29 @@ pnpm add "@zhengxiantai/dsh-mindmap@^0.11.1" --dir C:\Users\tai01\.dsh\profiles\
 
 ```powershell
 node ..\test\client.test.mjs   # 断言工厂 id === package.json name
+```
+
+### 0.11.2 已发布（2026-12-01）
+
+- 总结调用在 configure 阶段选择模型最低推理强度（官方 DeepSeek 路由为 `off`），并把默认输出上限从 700 提高到 1200，避免长会话的思考 token 在 JSON 输出前耗尽上限；
+- 完整 JSON 即使 finish reason 是 `max-tokens` 也接受；被截断或只有思考内容时才标记 degraded；
+- degraded 记录不再复用：Host 端绕过缓存重试，Client 端每次打开地图会重试一次；
+- 失败时不再用首条用户消息充当概要（fork 会继承根话题输入，导致所有节点相同）；卡片没有概要时只显示标题；
+- 摘要记录带 `title`/`titleSource`；DSH `fallback` 或较早的自动标题（`provider`）由模型 `topic` 替换并标 `AI 标题`，用户手动改过的标题始终优先；
+- 缓存版本升到 2，旧的 v1 假概要会被丢弃并重新生成；
+- 详情「带回结论到…」打开话题选择框：当前地图所有话题都是鼠标可点的目标行，父话题固定在最上面并标记；点击后只把结论预填到目标话题输入框，不自动发送。
+
+发布记录：
+
+- 发布方式：`npm stage publish --access public` + `npm stage approve <stage-id>`（浏览器/OTP 2FA）；
+- stage id：`271f9454-2cf4-411d-ac89-191823cbc8b6`；
+- `dist.shasum`：`f571056f909feec4641077f000cfb28575c28f3b`；
+- `npm view @zhengxiantai/dsh-mindmap version dist-tags` 已确认 `0.11.2` / `latest`。
+
+本机 profile 要跟随 registry：
+
+```powershell
+pnpm add "@zhengxiantai/dsh-mindmap@^0.11.2" --dir C:\Users\tai01\.dsh\profiles\desktop
 ```
 
 
