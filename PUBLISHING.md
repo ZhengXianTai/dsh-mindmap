@@ -43,8 +43,8 @@ DSH 的插件市场（`dshmarket`）本身**不接收投稿**。它每次打开�
 | GitHub 仓库已有第一个 commit | ✅ `f4a39e4` 起 |
 | GitHub 仓库加 `dsh-plugin` topic | ✅ 已通过 API 设置 |
 | GitHub 仓库创建满 1 天 | ✅（2026-11-23 创建） |
-| npm 登录 | ✅ `zhengxiantai`（2026-12-01 通过网页登录） |
-| npm 发布 | ✅ `0.9.0`（2026-11-27）、`0.11.0`、`0.11.1`（2026-11-28）、`0.11.2`、`0.11.3`（2026-12-01，latest）已发布 |
+| npm 登录 | ✅ `zhengxiantai`（2026-12-07 重新通过网页登录） |
+| npm 发布 | ✅ `0.9.0`（2026-11-27）、`0.11.0`、`0.11.1`（2026-11-28）、`0.11.2`、`0.11.3`（2026-12-01）、`0.11.4`（2026-12-07，latest）已发布 |
 | 市场目录 PR | ✅ [#18800](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/18800)（仅 1 个文件） |
 
 ### 0.9.0 修复回顾（已发布）
@@ -106,6 +106,23 @@ pnpm add "@zhengxiantai/dsh-mindmap@^0.11.2" --dir C:\Users\tai01\.dsh\profiles\
 ```powershell
 pnpm add "@zhengxiantai/dsh-mindmap@^0.11.3" --dir C:\Users\tai01\.dsh\profiles\desktop
 ```
+
+### 0.11.4 已发布（2026-12-07，标题冻结并写回侧栏）
+
+- Host 在节点第一次成功总结时把模型 `topic` 冻结为 `autoTitle`；后续摘要只更新 `summary` / `open`，`topic` 与 `autoTitle` 不再变化；
+- 标题只取该分支**自己拥有的第一个完整轮次**：用 `readSurface().inheritedEventCount` 跳过 fork 继承前缀，避免所有子节点用根话题命名；
+- 提示词增加 `firstExchange`（首次总结）或 `lockedTitle`（后续总结），要求模型只基于首个自有轮次命名，后续复制固定标题；
+- 旧 v2 缓存加载时把已有 `topic` 迁移为 `autoTitle`，避免升级后再次批量改名；
+- Client 首次拿到 `autoTitle` 且当前标题仍是 `fallback` / `provider`、摘要标题与当前标题一致时，调用 `Session.rename()` 写回 `session/title`；写回后左侧栏、地图和浮窗同步，用户改名优先；
+- 每个会话每个页面生命周期最多自动写一次标题，失败只记录 warning，不覆盖用户标题；
+- 版本号、`health.version` 和 npm 包同步到 `0.11.4`。
+
+发布记录：
+
+- 发布方式：`npm stage publish --access public` + npmjs.com 账户设置 → **Staged Packages** → Approve（网页 2FA）；CLI 的 `npm stage approve` 对网页授权 token 会报 400，需使用网页批准或数字 OTP；
+- stage id：`afd17b20-2bbf-42ab-9092-7109b54b6f94`；
+- `dist.shasum`：`abd6eb3e82b72ae13c140d73f56cf0aaef5fa6a7`；
+- `npm view @zhengxiantai/dsh-mindmap version dist-tags` 已确认 `0.11.4` / `latest`。
 
 `peerDependencies` 使用显式预发布分支，例如：
 

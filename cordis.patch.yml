@@ -13,6 +13,6 @@
       config:
         autoSummarize: true
         summaryMaxInputChars: 12000
-        summaryMaxOutputTokens: 700
+        summaryMaxOutputTokens: 1200
         summaryTimeoutMs: 60000
         maxTopicsPerRequest: 64
