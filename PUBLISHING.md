@@ -44,7 +44,7 @@ DSH 的插件市场（`dshmarket`）本身**不接收投稿**。它每次打开�
 | GitHub 仓库加 `dsh-plugin` topic | ✅ 已通过 API 设置 |
 | GitHub 仓库创建满 1 天 | ✅（2026-11-23 创建） |
 | npm 登录 | ✅ `zhengxiantai`（2026-12-07 重新通过网页登录） |
-| npm 发布 | ✅ `0.9.0`（2026-11-27）、`0.11.0`、`0.11.1`（2026-11-28）、`0.11.2`、`0.11.3`（2026-12-01）、`0.11.4`（2026-12-07）、`0.12.0`（2026-12-14，latest）已发布 |
+| npm 发布 | ✅ `0.9.0`（2026-11-27）、`0.11.0`、`0.11.1`（2026-11-28）、`0.11.2`、`0.11.3`（2026-12-01）、`0.11.4`（2026-12-07）、`0.12.0`、`0.12.1`（2026-12-14，latest）已发布 |
 | 市场目录 PR | ✅ [#18800](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/18800)（仅 1 个文件） |
 
 ### 0.9.0 修复回顾（已发布）
@@ -137,6 +137,20 @@ pnpm add "@zhengxiantai/dsh-mindmap@^0.11.3" --dir C:\Users\tai01\.dsh\profiles\
 - stage id：`271ade4a-0e98-4a1c-9d16-f1939f2b91ff`；
 - `dist.shasum`：`b63d2924402bcd089382b12edc898c14b9100be0`；
 - `npm view @zhengxiantai/dsh-mindmap version dist-tags` 已确认 `0.12.0` / `latest`。
+
+### 0.12.1 已发布（2026-12-14，dshmarket 简介与大型工程示例图）
+
+- 新增 `docs/preview-large-project.png` 并在 `screenshots.json` 中作为首图，用于 dshmarket 与 README 展示；
+- `package.json` / README 简介改为突出「大型工程按分支隔离上下文，避免上下文爆炸」、思维导图功能与快捷操作；
+- 更新 `marketplace/data/plugins/ZhengXianTai__dsh-mindmap.yml` 并提交 awesome-dsh-plugin PR #23071 更新市场简介（待合并）：中文 98 字；仓库 `screenshots.json` 会被市场截图探针自动读取；
+- 无运行时代码变化；版本号、`health.version` 和 npm 包同步到 `0.12.1`。
+
+发布记录：
+
+- 发布方式：`npm stage publish --access public` + 浏览器 2FA 授权后 `npm stage approve <stage-id>`；
+- stage id：`0aa1006c-fbcb-4684-8480-5c106ad5a728`；
+- `dist.shasum`：`6243676fa8626f0c74b6f30e4efe8c9a5ff7e736`；
+- `npm view @zhengxiantai/dsh-mindmap version dist-tags` 已确认 `0.12.1` / `latest`。
 
 `peerDependencies` 使用显式预发布分支，例如：
 
