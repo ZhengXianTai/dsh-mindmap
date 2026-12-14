@@ -33,6 +33,7 @@ DSH 的 `main` 是 keyed slot，一次只渲染一个面板。本插件把地图
 1. **地图优先**：包装 `uiWorkspace.openSession`。当地图模式开启时，左栏点击会话只会 retain/select 该会话并把主面板保持在默认 cell，地图随后 root 到该话题、聚焦节点；右侧栏、文档标题、完成提醒仍跟随选中会话。
 2. **浮窗即子话题**：`Ctrl+Shift+M` / 底部 CTA / 节点 `+` 在当前节点下 fork 一个子会话，浮窗直接绑定它；子会话在收到第一条新消息前是**草稿**，地图不显示；发送后地图出现子节点，浮窗切到普通对话，后续消息继续这个子话题。关闭草稿（×）会归档未用的 fork；最小化/隐藏则保留。
 3. **查看已有对话**：双击节点、节点 `◱`、详情「查看对话」打开普通浮窗，输入继续当前话题，不再创建子节点。
+4. **地图交互**：鼠标左键按住拖动平移地图（从节点卡片上开始也可以），拖动过程中不会选中节点文字；右键或触摸板双指点击会以约 300ms 的动画适配整个视图；适配后单击节点会把该节点居中，并把视图恢复到默认尺寸（100%）；如果已经用滚轮/触摸板缩放或 `+`/`-` 按键缩放过，再单击节点只会居中、不改变当前缩放比例；`+`/`-` 每次按键按一步以当前鼠标位置为中心缩放。
 
 浮窗渲染官方 `conversation.content` factory：
 
@@ -40,6 +41,7 @@ DSH 的 `main` 是 keyed slot，一次只渲染一个面板。本插件把地图
    <SessionProvider session={reference}>
      {renderFactorySlot('conversation.content', {
        variant: 'embedded', phase: 'active', hero: false,
+       onWorkspaceSelected: (workspaceId, beforeOpen) => openWorkspace(workspaceId, beforeOpen),
      })}
    </SessionProvider>
    ```
@@ -160,9 +162,10 @@ package.json
 
 | 项 | 值 |
 |---|---|
-| 已验证 DSH | `0.2.2-rc.5`（Desktop / Web profile 均验证） |
-| `engines.dsh` | `>=0.2.2-rc.1 <0.3.0-0` |
-| `engines.node` | `>=24.9`（DSH 0.2.1-rc.2 起要求 Node 24） |
+| 已验证 DSH | `0.3.0-rc.2`（Web profile 真实浏览器 E2E 验证） |
+| `engines.dsh` | `^0.3.0-rc.2` |
+| `engines.node` | `>=24.22.3`（DSH 0.3 要求 Node 24.22.3+ 或 26.13.1+） |
+| Client React | `^19.3.1`（从浏览器共享模块表取得，不打包 React） |
 
 0.8.0 → 0.9.0 的适配内容：Client 工厂 id 改为 scoped 包名（决定性修复）；本地 `install.ps1` 改为 scoped 挂载；`engines.dsh` 明确声明；`health.version` 跟随发版。0.2.2 的右键菜单前缀、CSS 锚定菜单、窗口区域等改动不影响本插件（它只用自己的浮层，不用全局菜单/拖拽区域）。
 
@@ -171,6 +174,8 @@ package.json
 0.10.0 → 0.11.0：左侧栏工作区内的会话按 fork 父子关系缩进排列（只缩进、不画线，空白的「新会话」占位排到根层末尾，插件自己 fork 的新话题用本地 `dsh-mindmap.forkParents.v1` 兜底）；浮窗新增 `⛶` 最大化/`❐` 还原；地图改为覆盖默认 `conversation` cell，`activePanelId` 保持 null，修复启用本插件后 `dsh-better-sidebar` 原生右栏不显示的问题，并在地图工具栏加入「右侧栏」开关；切换左侧栏话题时关闭旧浮窗。`health.version` 跟随发版。
 
 0.11.0 → 0.11.1：修复「侧栏显示三个层级、地图只有一个节点」。DSH 当前的普通 `sessions.fork()` 不写 session header 的 `parentSession`（只复制事件前缀），所以 `ctx.sessions.list` 快照里没有 `parentId`。侧栏树一直用插件的本地 fork 记录兜底，而 `buildForest` 只读 `parentId`，于是每一层都变成根；地图一次只画一棵树，选中的叶子就只剩自己。现在地图、侧栏树、详情「回到父话题」、轮次回退共用 `parentIdOf()`（`parentId` 优先，本地 `dsh-mindmap.forkParents.v1` 兜底）；`rememberForkParent` / `forgetForkParent` 会通知地图重算，因此刷新后、父记录晚到或换过节点时也会立刻长出完整层级；父链成环时把不可达节点提升为根，既不丢节点也不递归。`health.version` 跟随发版。
+
+0.11.4 → 0.12.0：适配 DSH `0.3.0-rc.2`。客户端改用 React 19 共享模块表，修复 DSH 0.3 中会话草稿 `draftSnapshot` 变为语义对象后子话题标题读不到的问题；`conversation.content` factory 现在带 `[data-slot-factory]` 根元素并新增必填的 `onWorkspaceSelected`，浮窗布局和调用已同步；`/mindmap/api/turns` 改走带 access token 的共享请求路径；Host 的 `ProjectionSnapshot` 改为读取 `projections.values`；列表摘要不再携带 `sessionStats` 时，地图为可见节点补拉完整投影以保留轮次/步骤数字；侧栏树的装饰跳过 DSH 0.3 嵌套工作区包装，避免把子工作区当成会话行。交互上新增：拖拽不再选中节点文本并可从卡片开始平移；右键/双指点击用约 300ms 动画适配视图；适配后单击节点居中并恢复到默认 100% 尺寸；滚轮或键盘缩放后单击节点只居中、不改尺寸；`+`/`-` 每次以鼠标位置为中心缩进一步。
 
 ### 复用的 DSH 扩展点
 

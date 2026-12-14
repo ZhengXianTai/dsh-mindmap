@@ -44,7 +44,7 @@ DSH 的插件市场（`dshmarket`）本身**不接收投稿**。它每次打开�
 | GitHub 仓库加 `dsh-plugin` topic | ✅ 已通过 API 设置 |
 | GitHub 仓库创建满 1 天 | ✅（2026-11-23 创建） |
 | npm 登录 | ✅ `zhengxiantai`（2026-12-07 重新通过网页登录） |
-| npm 发布 | ✅ `0.9.0`（2026-11-27）、`0.11.0`、`0.11.1`（2026-11-28）、`0.11.2`、`0.11.3`（2026-12-01）、`0.11.4`（2026-12-07，latest）已发布 |
+| npm 发布 | ✅ `0.9.0`（2026-11-27）、`0.11.0`、`0.11.1`（2026-11-28）、`0.11.2`、`0.11.3`（2026-12-01）、`0.11.4`（2026-12-07）、`0.12.0`（2026-12-14，latest）已发布 |
 | 市场目录 PR | ✅ [#18800](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/18800)（仅 1 个文件） |
 
 ### 0.9.0 修复回顾（已发布）
@@ -123,6 +123,20 @@ pnpm add "@zhengxiantai/dsh-mindmap@^0.11.3" --dir C:\Users\tai01\.dsh\profiles\
 - stage id：`afd17b20-2bbf-42ab-9092-7109b54b6f94`；
 - `dist.shasum`：`abd6eb3e82b72ae13c140d73f56cf0aaef5fa6a7`；
 - `npm view @zhengxiantai/dsh-mindmap version dist-tags` 已确认 `0.11.4` / `latest`。
+
+### 0.12.0 已发布（2026-12-14，DSH 0.3 兼容与地图交互）
+
+- 适配 DSH `0.3.0-rc.2`：`engines.dsh` 改为 `^0.3.0-rc.2`，客户端使用 React 19 共享模块表；
+- 修复会话草稿 `draftSnapshot` 语义对象读取、`conversation.content` factory 根元素/`onWorkspaceSelected`、`/mindmap/api/turns` 的 token 鉴权、Host `ProjectionSnapshot.values`、列表摘要外补拉 `sessionStats`、侧栏嵌套工作区包装等问题；
+- 地图交互：按住左键拖动平移且不选中节点文本；右键或触摸板双指点击以约 300ms 动画适配视图；适配后单击节点居中并恢复 100% 尺寸；滚轮/按键缩放后单击节点只居中不改尺寸；`+`/`-` 以当前鼠标位置为中心步进缩放；
+- 版本号、`health.version` 和 npm 包同步到 `0.12.0`。
+
+发布记录：
+
+- 发布方式：`npm stage publish --access public` + 浏览器 2FA 授权后 `npm stage approve <stage-id>`；
+- stage id：`271ade4a-0e98-4a1c-9d16-f1939f2b91ff`；
+- `dist.shasum`：`b63d2924402bcd089382b12edc898c14b9100be0`；
+- `npm view @zhengxiantai/dsh-mindmap version dist-tags` 已确认 `0.12.0` / `latest`。
 
 `peerDependencies` 使用显式预发布分支，例如：
 
