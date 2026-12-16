@@ -167,8 +167,8 @@ package.json
 | 项 | 值 |
 |---|---|
 | 已验证 DSH | `0.3.0-rc.2`（Web profile 真实浏览器 E2E 验证） |
-| `engines.dsh` | `^0.3.0-rc.2` |
-| `engines.node` | `>=24.22.3`（DSH 0.3 要求 Node 24.22.3+ 或 26.13.1+） |
+| `engines.dsh` | `>=0.3.0-rc.2 <0.4.0-0` |
+| `engines.node` | `>=24.9`（DSH 0.3 自身要求 Node 24.22.3+ 或 26.13.1+） |
 | Client React | `^19.3.1`（从浏览器共享模块表取得，不打包 React） |
 
 0.8.0 → 0.9.0 的适配内容：Client 工厂 id 改为 scoped 包名（决定性修复）；本地 `install.ps1` 改为 scoped 挂载；`engines.dsh` 明确声明；`health.version` 跟随发版。0.2.2 的右键菜单前缀、CSS 锚定菜单、窗口区域等改动不影响本插件（它只用自己的浮层，不用全局菜单/拖拽区域）。
@@ -182,6 +182,8 @@ package.json
 0.11.4 → 0.12.0：适配 DSH `0.3.0-rc.2`。客户端改用 React 19 共享模块表，修复 DSH 0.3 中会话草稿 `draftSnapshot` 变为语义对象后子话题标题读不到的问题；`conversation.content` factory 现在带 `[data-slot-factory]` 根元素并新增必填的 `onWorkspaceSelected`，浮窗布局和调用已同步；`/mindmap/api/turns` 改走带 access token 的共享请求路径；Host 的 `ProjectionSnapshot` 改为读取 `projections.values`；列表摘要不再携带 `sessionStats` 时，地图为可见节点补拉完整投影以保留轮次/步骤数字；侧栏树的装饰跳过 DSH 0.3 嵌套工作区包装，避免把子工作区当成会话行。交互上新增：拖拽不再选中节点文本并可从卡片开始平移；右键/双指点击用约 300ms 动画适配视图；适配后单击节点居中并恢复到默认 100% 尺寸；滚轮或键盘缩放后单击节点只居中、不改尺寸；`+`/`-` 每次以鼠标位置为中心缩进一步。
 
 0.12.0 → 0.12.1：更新 dshmarket/README 简介与大型工程示例思维导图 `docs/preview-large-project.png`，`screenshots.json` 以它作为首图；包描述改为包含「大型工程按分支隔离上下文，避免上下文爆炸」与快捷操作的一句话介绍。无运行时代码变化，版本号与 `health.version` 跟随发版。
+
+0.12.1 → 0.12.2：把 `engines.dsh` 从 `^0.3.0-rc.2` 改为显式范围 `>=0.3.0-rc.2 <0.4.0-0`，确保当前 DSH `0.3.0-rc.2`（以及同版本线的预发布/正式版本）明确落在声明范围内，避免 dshmarket 兼容筛选因预发布范围解析差异隐藏插件；`engines.node` 放宽回 `>=24.9`（插件代码本身不依赖 24.22.3 专有 API，DSH 0.3 的 Node 要求由宿主自行校验）。无运行时代码变化，版本号与 `health.version` 跟随发版。
 
 ### 复用的 DSH 扩展点
 
