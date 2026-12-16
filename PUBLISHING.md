@@ -44,7 +44,7 @@ DSH 的插件市场（`dshmarket`）本身**不接收投稿**。它每次打开�
 | GitHub 仓库加 `dsh-plugin` topic | ✅ 已通过 API 设置 |
 | GitHub 仓库创建满 1 天 | ✅（2026-11-23 创建） |
 | npm 登录 | ✅ `zhengxiantai`（2026-12-07 重新通过网页登录） |
-| npm 发布 | ✅ `0.9.0`（2026-11-27）、`0.11.0`、`0.11.1`（2026-11-28）、`0.11.2`、`0.11.3`（2026-12-01）、`0.11.4`（2026-12-07）、`0.12.0`、`0.12.1`（2026-12-14，latest）已发布 |
+| npm 发布 | ✅ `0.9.0`（2026-11-27）、`0.11.0`、`0.11.1`（2026-11-28）、`0.11.2`、`0.11.3`（2026-12-01）、`0.11.4`（2026-12-07）、`0.12.0`、`0.12.1`（2026-12-14）、`0.12.2`（2026-12-16，latest）已发布 |
 | 市场目录 PR | ✅ [#18800](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/18800)（仅 1 个文件） |
 
 ### 0.9.0 修复回顾（已发布）
@@ -151,6 +151,19 @@ pnpm add "@zhengxiantai/dsh-mindmap@^0.11.3" --dir C:\Users\tai01\.dsh\profiles\
 - stage id：`0aa1006c-fbcb-4684-8480-5c106ad5a728`；
 - `dist.shasum`：`6243676fa8626f0c74b6f30e4efe8c9a5ff7e736`；
 - `npm view @zhengxiantai/dsh-mindmap version dist-tags` 已确认 `0.12.1` / `latest`。
+
+### 0.12.2 已发布（2026-12-16，显式声明 DSH 版本范围）
+
+- 将 `engines.dsh` 从 `^0.3.0-rc.2` 改为显式范围 `>=0.3.0-rc.2 <0.4.0-0`，确保当前 DSH `0.3.0-rc.2` / `0.3.0-rc.3` 以及同版本线的预发布和正式版本明确匹配，避免 dshmarket 兼容筛选隐藏插件；
+- `engines.node` 放宽为 `>=24.9`（插件代码不依赖 24.22.3 专有 API；DSH 0.3 的 Node 要求由宿主自身校验）；
+- 无运行时代码变化；版本号、`health.version` 和 npm 包同步到 `0.12.2`。
+
+发布记录：
+
+- 发布方式：`npm stage publish --access public` + 浏览器 2FA 授权后 `npm stage approve <stage-id>`；
+- stage id：`54c6527e-7aaf-47e8-b7e5-001b88e4c5c1`；
+- `dist.shasum`：`2e904803333673962a179110f8f2cd1b8ee6cc90`；
+- `npm view @zhengxiantai/dsh-mindmap version dist-tags` 已确认 `0.12.2` / `latest`。
 
 `peerDependencies` 使用显式预发布分支，例如：
 
