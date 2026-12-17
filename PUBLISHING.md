@@ -44,7 +44,7 @@ DSH 的插件市场（`dshmarket`）本身**不接收投稿**。它每次打开�
 | GitHub 仓库加 `dsh-plugin` topic | ✅ 已通过 API 设置 |
 | GitHub 仓库创建满 1 天 | ✅（2026-11-23 创建） |
 | npm 登录 | ✅ `zhengxiantai`（2026-12-07 重新通过网页登录） |
-| npm 发布 | ✅ `0.9.0`（2026-11-27）、`0.11.0`、`0.11.1`（2026-11-28）、`0.11.2`、`0.11.3`（2026-12-01）、`0.11.4`（2026-12-07）、`0.12.0`、`0.12.1`（2026-12-14）、`0.12.2`（2026-12-16，latest）已发布 |
+| npm 发布 | ✅ `0.9.0`（2026-11-27）、`0.11.0`、`0.11.1`（2026-11-28）、`0.11.2`、`0.11.3`（2026-12-01）、`0.11.4`（2026-12-07）、`0.12.0`、`0.12.1`（2026-12-14）、`0.12.2`（2026-12-16）、`0.12.3`（2026-12-17，latest）已发布 |
 | 市场目录 PR | ✅ [#18800](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/18800)（仅 1 个文件） |
 
 ### 0.9.0 修复回顾（已发布）
@@ -164,6 +164,21 @@ pnpm add "@zhengxiantai/dsh-mindmap@^0.11.3" --dir C:\Users\tai01\.dsh\profiles\
 - stage id：`54c6527e-7aaf-47e8-b7e5-001b88e4c5c1`；
 - `dist.shasum`：`2e904803333673962a179110f8f2cd1b8ee6cc90`；
 - `npm view @zhengxiantai/dsh-mindmap version dist-tags` 已确认 `0.12.2` / `latest`。
+
+### 0.12.3 已发布（2026-12-17，大树性能优化）
+
+- `layoutTree` 预计算每个节点的完整后代数，消除 `NodeCard` 每次渲染递归统计子树的 O(N²) 开销；
+- `NodeCard` / `MapEdges` 使用字段级 `React.memo` 比较并保持节点操作回调稳定，打开删除确认框、拖拽缩放、后台摘要/投影更新时不再重渲染整棵地图；
+- 左侧栏树装饰器改用带间隔的 `order` 局部赋值、缓存已排序行与缩进，并把 `MutationObserver` 收敛到结构变化；删除/新增节点不再全量写侧栏样式；
+- 摘要缓存按增量 id 请求并跳过无变化的合并，投影请求按可见树 id 去重，自动标题写回避免每个列表快照上的无意义异步空转；
+- 无 Host 协议变化；版本号、`health.version` 和 npm 包同步到 `0.12.3`。
+
+发布记录：
+
+- 发布方式：`npm stage publish --access public` + 浏览器 2FA 授权后 `npm stage approve <stage-id>`；
+- stage id：`8360fd1c-e7a4-494a-a6ab-8daee29243bb`；
+- `dist.shasum`：`681e8adc6d9daf386a0763a77d9dfc426a5f35ce`；
+- `npm view @zhengxiantai/dsh-mindmap version dist-tags` 已确认 `0.12.3` / `latest`。
 
 `peerDependencies` 使用显式预发布分支，例如：
 
