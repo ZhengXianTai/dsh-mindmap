@@ -44,7 +44,7 @@ DSH 的插件市场（`dshmarket`）本身**不接收投稿**。它每次打开�
 | GitHub 仓库加 `dsh-plugin` topic | ✅ 已通过 API 设置 |
 | GitHub 仓库创建满 1 天 | ✅（2026-11-23 创建） |
 | npm 登录 | ✅ `zhengxiantai`（2026-12-07 重新通过网页登录） |
-| npm 发布 | ✅ `0.9.0`（2026-11-27）、`0.11.0`、`0.11.1`（2026-11-28）、`0.11.2`、`0.11.3`（2026-12-01）、`0.11.4`（2026-12-07）、`0.12.0`、`0.12.1`（2026-12-14）、`0.12.2`（2026-12-16）、`0.12.3`（2026-12-17，latest）已发布 |
+| npm 发布 | ✅ `0.9.0`（2026-11-27）、`0.11.0`、`0.11.1`（2026-11-28）、`0.11.2`、`0.11.3`（2026-12-01）、`0.11.4`（2026-12-07）、`0.12.0`、`0.12.1`（2026-12-14）、`0.12.2`（2026-12-16）、`0.12.3`（2026-12-17）、`0.12.6`（2026-12-17，latest）已发布 |
 | 市场目录 PR | ✅ [#18800](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/18800)（仅 1 个文件） |
 
 ### 0.9.0 修复回顾（已发布）
@@ -179,6 +179,24 @@ pnpm add "@zhengxiantai/dsh-mindmap@^0.11.3" --dir C:\Users\tai01\.dsh\profiles\
 - stage id：`8360fd1c-e7a4-494a-a6ab-8daee29243bb`；
 - `dist.shasum`：`681e8adc6d9daf386a0763a77d9dfc426a5f35ce`；
 - `npm view @zhengxiantai/dsh-mindmap version dist-tags` 已确认 `0.12.3` / `latest`。
+
+### 0.12.6 已发布（2026-12-17，子话题浮窗与地图修复）
+
+`0.12.4`、`0.12.5` 是本地迭代版本，没有单独发布到 npm；以下修复合并进入 `0.12.6`：
+
+- DSH 0.3 的 `conversation` 绑定只有在 Session 引用持有 `conversation` retain facet 时才跟随事件流。浮窗此前 `retain` 没有传 `facets: { conversation: true }`，所以新子会话的消息只写进会话日志，浮窗不刷新，点击侧栏重新打开后才显示。现在浮窗和 `openSession` 兜底都持有 conversation facet；
+- 浮窗直接订阅绑定 Session 的快照，以首条消息的 `promptAttempted/running` 触发 settle，不再等待可能缺失或滞后的客户端列表行；settle 也不再要求浮窗处于打开状态，刷新后已有自己的消息的子会话会自动转为正式节点；
+- fork 后先 `refreshProjections(childId)` / `refresh()`，让继承历史的子会话立即被视为非空白；父节点没有已完成轮次时改为 fork 到最后一个已观察事件，只有完全无事件时才用 `atSeq: 0` 轻量种子；
+- 浮窗打开 seeded child 时通过 Session API 自动预载最多 3 页继承历史；地图当前节点优先读取 DSH 持久化的 `dsh.sessions.current`，避免切换瞬间 `retainedBy.mainView` 指向旧会话；选中的草稿子话题也会显示在地图上；
+- 子话题 fork 使用 DSH `increaseTitle` 生成可区分的草稿标题，首条消息后仍按问题重命名；标题递增失败但子会话已创建时保留该子会话，避免产生重复孤儿；
+- Host 协议无变化；版本号、`health.version` 和 npm 包同步到 `0.12.6`。
+
+发布记录：
+
+- 发布方式：`npm stage publish --access public`，等待 npm 自动检查从 `validating` 变为 `staged` 后，在 npmjs.com 的 Staged Packages 页面完成 2FA 批准；
+- stage id：`f9dba29c-a4d8-4d6c-bfa7-35bd099b0de1`；
+- `dist.shasum`：`27d493577577d7c50f97a0856ab9d6ba818f909f`；
+- `npm view @zhengxiantai/dsh-mindmap version dist-tags` 已确认 `0.12.6` / `latest`。
 
 `peerDependencies` 使用显式预发布分支，例如：
 
