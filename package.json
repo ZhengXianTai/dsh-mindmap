@@ -1,6 +1,6 @@
 {
   "name": "@zhengxiantai/dsh-mindmap",
-  "version": "0.12.3",
+  "version": "0.12.6",
   "description": "Turns the DSH session tree into a main-panel mind map: branches isolate their own context in large projects to prevent context explosion. Fork subtopics, chat in a frosted float, get AI titles and summaries, rewind turns, rename or archive; drag to pan, right-click or two-finger tap to fit, click a node to center, and +/- to zoom around the cursor.",
   "type": "module",
   "main": "lib/index.js",
